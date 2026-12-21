@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eleven Wishes · Baillat Studio</title>
+    <meta name="description" content="After 11 years of imagining the future, Baillat Studio invites you to predict yours. Play the Oracle of Eleven Wishes." />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="/assets/fonts/ESQuarzTallTRIAL-VF.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <canvas id="pattern" aria-hidden="true"></canvas>
+
+    <!-- Frames INTRO + LANDING: the clock and the invitation, laid out in viewport px (main.js) -->
+    <div class="clock" id="clock" role="img" aria-label="11:11">
+      <div class="colon" id="colon"><span class="dot"></span><span class="dot"></span></div>
+    </div>
+    <div class="landing-copy" id="landing-copy">
+      <p class="lede" id="lede">After 11 years of imagining the future, Baillat Studio invites you to predict yours. Let’s play the Oracle of Eleven Wishes.</p>
+      <span class="play-static" id="play-static" aria-hidden="true">Play</span>
+    </div>
+
+    <main class="stage" id="stage">
+      <!-- Frame CARDS: eleven cards, built in main.js -->
+      <div class="table" id="table"></div>
+
+      <!-- Tarot guide: closed it is the small card on the table, open it is a two-page spread -->
+      <div class="book" id="book">
+        <div class="page page-left" id="page-left"></div>
+        <div class="page page-right" id="page-right"></div>
+        <div class="leaf" id="turner">
+          <div class="leaf-face leaf-front"></div>
+          <div class="leaf-face leaf-back"></div>
+        </div>
+        <div class="leaf" id="cover">
+          <div class="leaf-face leaf-front">
+            <button class="cover-btn" id="cover-btn" type="button" aria-label="Open the tarot guide" tabindex="-1">
+              <img src="/assets/cards/guide-cover.svg" alt="" />
+              <span class="cover-title">Tarot<br />Guide</span>
+            </button>
+          </div>
+          <div class="leaf-face leaf-back"></div>
+        </div>
+      </div>
+    </main>
+
+    <header class="chrome" id="chrome">
+      <span class="brand">Baillat Studio</span>
+      <span class="tag tag-intro">Cosmic Nonsense.&nbsp; Sporadic Truths.</span>
+      <span class="tag tag-landing">Eleven Wishes</span>
+      <span class="lang">EN / FR</span>
+    </header>
+
+    <button class="play-hit" id="play-hit" type="button" aria-label="Play the Oracle of Eleven Wishes" hidden></button>
+    <div class="cursor-play" id="cursor-play" aria-hidden="true">Play</div>
+
+    <nav class="guide-nav" id="guide-nav" aria-label="Tarot guide pages" hidden>
+      <button type="button" class="g-prev" id="g-prev">← Previous</button>
+      <span class="g-count" id="g-count" aria-live="polite">1–2 / 4</span>
+      <button type="button" class="g-next" id="g-next">Next →</button>
+    </nav>
+    <button type="button" class="g-close" id="g-close" hidden>Close</button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

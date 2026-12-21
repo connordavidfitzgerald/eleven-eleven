@@ -1,0 +1,404 @@
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/assets/fonts/PPNeueMontreal-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+/* ES Quarz Tall: TALL 186 = the stretched digits of the Figma clock.
+   The metric overrides pin the hhea metrics Figma uses, so the baseline lands where it does in Figma. */
+@font-face {
+  font-family: 'Quarz Tall';
+  src: url('/assets/fonts/ESQuarzTallTRIAL-VF.woff2') format('woff2');
+  font-display: block;
+  ascent-override: 89%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Stage mapping, written by fit() in main.js: the 1512 × 982 Figma frame, scaled to fit. */
+  --s: 1;
+  --ox: 0px;
+  --oy: 0px;
+  --night: #0f0f0f;
+  --grey: #bbb8be;
+  --ink: #444741; /* = white in Difference mode over --grey */
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+  font-family: 'PP Neue Montreal', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+body.is-playing,
+body.is-playing * { cursor: none; }
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#pattern {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  visibility: hidden;
+}
+
+/* ---------- Stage: every child uses Figma frame coordinates (1512 × 982) ---------- */
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1512px;
+  height: 982px;
+  transform-origin: 0 0;
+  transform: translate(var(--ox), var(--oy)) scale(var(--s));
+  visibility: hidden;
+}
+.is-ready .stage,
+.is-ready .clock,
+.is-ready .chrome { visibility: visible; }
+
+/* ---------- Clock: positioned in viewport px by main.js (transform-origin 0 0) ---------- */
+.clock {
+  position: fixed;
+  inset: 0;
+  color: #fff;
+  pointer-events: none;
+  visibility: hidden;
+}
+/* A slot clips one digit. It is 890 tall (frame y 110–1000): room for the 6's top and the 9's tail. */
+.slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 890px;
+  clip-path: inset(0 -60px);
+}
+.reel { position: absolute; inset: 0; }
+.glyph {
+  position: absolute;
+  left: 0;
+  top: 302.31px; /* Figma text box top 412.31 − slot top 110 */
+  font-family: 'Quarz Tall', serif;
+  font-size: 660px;
+  line-height: 660px;
+  font-variation-settings: 'TALL' var(--tall, 186); /* set by main.js: fits the intro to the window */
+  white-space: pre;
+  will-change: transform;
+}
+.colon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80.84px;
+  height: 394.21px;
+}
+.dot {
+  position: absolute;
+  left: 0;
+  width: 80.84px;
+  height: 80.84px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dot:first-child { top: 0; }
+.dot:last-child { bottom: 0; }
+
+/* LANDING copy: left margin, top aligned with the 1s, two columns wide (set by main.js) */
+.landing-copy {
+  position: fixed;
+  left: 20px;
+  top: 367px;
+  width: 353px;
+  color: #000;
+  pointer-events: none;
+}
+.lede {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.1;
+  visibility: hidden;
+}
+.play-static {
+  display: block;
+  margin-top: 28px;
+  font-size: 30px;
+  line-height: 1.1;
+  visibility: hidden;
+}
+@media (pointer: fine) { .play-static { display: none; } }
+
+/* ---------- Chrome: pinned to the viewport corners ---------- */
+.chrome {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 18px;
+  line-height: 1;
+  visibility: hidden;
+}
+.chrome > * { position: absolute; top: 20px; white-space: nowrap; }
+.brand { left: 20px; }
+/* Column 2 of the 8-column grid (20 px margins and gutters) */
+.tag-intro,
+.tag-landing { left: calc(20px + (100vw - 180px) / 8 + 20px); }
+.tag-landing { opacity: 0; }
+.lang { right: 20px; }
+.chrome.is-difference { color: #fff !important; mix-blend-mode: difference; }
+@media (max-width: 640px) {
+  .tag-intro,
+  .tag-landing { left: 20px; top: 44px; }
+}
+
+.play-hit {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+}
+.play-hit[hidden] { display: none; }
+.play-hit:focus-visible { outline: 2px solid #000; outline-offset: -8px; }
+
+.cursor-play {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  color: #000;
+  font-size: 30px;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ---------- Cards (Figma component "Card", 244 × 325, shown at 175 × 233) ---------- */
+.table {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.card {
+  position: absolute;
+  width: 175.14px;
+  height: 233.28px;
+  visibility: hidden;
+  pointer-events: auto;
+}
+.card > span,
+.card-inner > span { display: block; }
+.card-lift,
+.card-wiggle {
+  position: absolute;
+  inset: 0;
+}
+.card-lift { transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.table.is-live .card:hover .card-lift,
+.table.is-live .card:focus-visible .card-lift { translate: 0 -10px; rotate: -1.7deg; }
+.card:focus-visible { outline: none; }
+.card:focus-visible .card-inner { outline: 3px solid #fff; outline-offset: 6px; }
+.card-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 244px;
+  height: 325px;
+  transform: scale(0.7178);
+  transform-origin: 0 0;
+  perspective: 1400px;
+}
+.card-flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--grey);
+}
+.face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.face .photo { visibility: hidden; opacity: 0; }
+.face-wish { transform: rotateY(180deg); isolation: isolate; }
+.wish {
+  position: absolute;
+  left: 18px;
+  top: 30px;
+  width: 208px;
+  height: 265px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+.wish.echo { visibility: hidden; opacity: 0; }
+
+/* ---------- Tarot guide book: two 544 × 725 pages, left page at x 215, right at 758 ---------- */
+.book {
+  position: absolute;
+  left: 215px;
+  top: 133px;
+  width: 1087px;
+  height: 725px;
+  perspective: 2600px;
+  pointer-events: none;
+}
+.page,
+.leaf {
+  position: absolute;
+  top: 0;
+  width: 544px;
+  height: 725px;
+}
+.page { visibility: hidden; }
+.page-left { left: 0; }
+.page-right { left: 543px; }
+.leaf {
+  left: 543px;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.leaf-back { transform: rotateY(180deg); }
+
+.cover-btn {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--ink);
+  pointer-events: none;
+  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cover-btn img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.book.is-table .cover-btn { pointer-events: auto; }
+.book.is-table .cover-btn:hover,
+.book.is-table .cover-btn:focus-visible { translate: 0 -32px; }
+.cover-btn:focus-visible { outline: 8px solid #fff; outline-offset: 16px; }
+.cover-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 268.4px;
+  color: var(--grey);
+  font-size: 112.75px;
+  line-height: 94px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* A guide page: Figma frame "Card 21" (guide spread), entries every 128 px from y 116 */
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--grey);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1;
+}
+.sheet-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.entry {
+  position: absolute;
+  left: 0;
+  width: 544px;
+  height: 108px;
+}
+.entry-num { position: absolute; left: 68px; top: 0; }
+.entry-title {
+  position: absolute;
+  left: 129px;
+  top: 0;
+  width: 104px;
+  margin: 0;
+  font: inherit;
+  text-transform: uppercase;
+}
+.entry-thumb {
+  position: absolute;
+  left: 129px;
+  top: 43px;
+  width: 49px;
+  height: 65px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.entry-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: plus-lighter;
+}
+.entry-text { position: absolute; left: 250px; top: 0; width: 226px; margin: 0; }
+.entry-keys { position: absolute; left: 250px; top: 96px; margin: 0; opacity: 0.6; }
+
+.guide-nav,
+.g-close {
+  position: fixed;
+  z-index: 5;
+  bottom: 20px;
+  color: #fff;
+  mix-blend-mode: difference;
+  font-size: 18px;
+  line-height: 1;
+}
+.guide-nav {
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.guide-nav[hidden],
+.g-close[hidden] { display: none; }
+.g-close { right: 20px; }
+.guide-nav button:disabled { opacity: 0.35; cursor: default; }
+.guide-nav button:focus-visible,
+.g-close:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift,
+  .cover-btn { transition: none; }
+}
