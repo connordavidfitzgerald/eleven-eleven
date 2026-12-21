@@ -15,10 +15,18 @@
     <div class="clock" id="clock" role="img" aria-label="11:11">
       <div class="colon" id="colon"><span class="dot"></span><span class="dot"></span></div>
     </div>
-    <div class="landing-copy" id="landing-copy">
+    <!-- LANDING 1 + 2, laid out in viewport px from the Figma frames (main.js) -->
+    <section class="landing" id="landing">
+      <h1 class="title" id="title">Eleven Wishes</h1>
       <p class="lede" id="lede">After 11 years of imagining the future, Baillat Studio invites you to predict yours. Let’s play the Oracle of Eleven Wishes.</p>
-      <span class="play-static" id="play-static" aria-hidden="true">Play</span>
-    </div>
+      <p class="motto" id="motto">Cosmic Nonsense.<br />Sporadic Truths.</p>
+    </section>
+
+    <!-- LANDING 3: the question. The input is invisible; the line below it shows what is typed, with a caret. -->
+    <form class="ask" id="ask" autocomplete="off">
+      <p class="ask-line" aria-hidden="true"><span class="ask-text" id="ask-text"></span><span class="ask-caret" id="ask-caret"></span></p>
+      <input class="ask-input" id="ask-input" name="question" type="text" maxlength="140" enterkeyhint="send" aria-label="Ask the Universe something, then press Enter" disabled />
+    </form>
 
     <main class="stage" id="stage">
       <!-- Frame CARDS: eleven cards, built in main.js -->
@@ -46,13 +54,12 @@
 
     <header class="chrome" id="chrome">
       <span class="brand">Baillat Studio</span>
-      <span class="tag tag-intro">Cosmic Nonsense.&nbsp; Sporadic Truths.</span>
       <span class="tag tag-landing">Eleven Wishes</span>
-      <span class="lang">EN / FR</span>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button> / <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button></span>
     </header>
 
     <button class="play-hit" id="play-hit" type="button" aria-label="Play the Oracle of Eleven Wishes" hidden></button>
-    <div class="cursor-play" id="cursor-play" aria-hidden="true">Play</div>
+    <div class="play" id="play" aria-hidden="true"><span class="play-mask"><span class="play-word">Play</span></span></div>
 
     <nav class="guide-nav" id="guide-nav" aria-label="Tarot guide pages" hidden>
       <button type="button" class="g-prev" id="g-prev">← Previous</button>

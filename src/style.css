@@ -123,29 +123,95 @@ button {
 .dot:first-child { top: 0; }
 .dot:last-child { bottom: 0; }
 
-/* LANDING copy: left margin, top aligned with the 1s, two columns wide (set by main.js) */
-.landing-copy {
+/* ---------- LANDING 1 + 2: placed in viewport px by main.js (--u = viewport width / 1512) ---------- */
+.landing {
   position: fixed;
-  left: 20px;
-  top: 367px;
-  width: 353px;
+  inset: 0;
   color: #000;
   pointer-events: none;
 }
-.lede {
+.title,
+.lede,
+.motto {
+  position: absolute;
+  left: 0;
+  top: 0;
   margin: 0;
+  font-weight: 400;
+  visibility: hidden;
+}
+/* "Eleven Wishes", 237.16 px at 1512: its ink runs from x 37 to 1486, centred */
+.title {
+  width: 100%;
+  font-size: calc(237.16px * var(--u, 1));
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.lede {
+  display: grid;
+  align-items: end; /* the invitation sits on its baseline: a shorter language hangs from the bottom */
+  width: 477px;
   font-size: 18px;
-  line-height: 1.1;
-  visibility: hidden;
+  line-height: 21px;
 }
-.play-static {
-  display: block;
-  margin-top: 28px;
-  font-size: 30px;
-  line-height: 1.1;
-  visibility: hidden;
+.motto {
+  display: grid;
+  font-size: calc(90px * var(--u, 1));
+  line-height: 1;
+  white-space: nowrap;
 }
-@media (pointer: fine) { .play-static { display: none; } }
+
+/* Both languages are in the page, stacked; only the current one shows (main.js: applyLang) */
+.l10n { grid-area: 1 / 1; display: block; }
+html[lang='en'] .l10n[lang='fr'],
+html[lang='fr'] .l10n[lang='en'] { visibility: hidden !important; }
+
+/* ---------- LANDING 3: the question, centred ---------- */
+.ask {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0; /* not visibility: the input must stay focusable */
+}
+.ask.is-open { pointer-events: auto; }
+.ask-line {
+  max-width: min(80vw, 900px);
+  margin: 0;
+  color: #000;
+  font-size: 24px;
+  line-height: 24px;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ask-text.is-placeholder { opacity: 0.6; }
+.ask-caret {
+  display: inline-block;
+  width: 2px;
+  height: 26px;
+  margin-left: 3px;
+  vertical-align: -5px;
+  background: currentColor;
+}
+.ask.is-open .ask-caret { animation: caret-blink 1.06s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+/* The real input covers the screen, invisibly: a tap anywhere focuses it */
+.ask-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px; /* no zoom on focus in iOS */
+  caret-color: transparent;
+  cursor: text;
+}
 
 /* ---------- Chrome: pinned to the viewport corners ---------- */
 .chrome {
@@ -160,13 +226,19 @@ button {
 .chrome > * { position: absolute; top: 20px; white-space: nowrap; }
 .brand { left: 20px; }
 /* Column 2 of the 8-column grid (20 px margins and gutters) */
-.tag-intro,
 .tag-landing { left: calc(20px + (100vw - 180px) / 8 + 20px); }
 .tag-landing { opacity: 0; }
-.lang { right: 20px; }
+.lang { right: 20px; pointer-events: auto; }
+.lang button { line-height: inherit; transition: opacity 0.3s; }
+.lang button[aria-pressed='false'] { opacity: 0.4; }
+.lang button[aria-pressed='false']:hover { opacity: 1; }
+.lang button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+body.is-playing .lang button { cursor: pointer; }
+/* "Play" stands in for the cursor: it steps aside while the pointer is on the toggle */
+.play { transition: opacity 0.25s; }
+body.is-playing:has(.lang:hover) .play { opacity: 0; }
 .chrome.is-difference { color: #fff !important; mix-blend-mode: difference; }
 @media (max-width: 640px) {
-  .tag-intro,
   .tag-landing { left: 20px; top: 44px; }
 }
 
@@ -180,20 +252,28 @@ button {
 .play-hit[hidden] { display: none; }
 .play-hit:focus-visible { outline: 2px solid #000; outline-offset: -8px; }
 
-.cursor-play {
+/* "Play": 40 px at 1512, between the header (18) and the motto (90) on the type scale.
+   It follows the pointer on desktop and sits in the centre on touch. */
+.play {
   position: fixed;
   left: 0;
   top: 0;
   z-index: 6;
   color: #000;
-  font-size: 30px;
-  line-height: 1.1;
+  font-size: calc(40px * var(--u, 1));
+  line-height: 1;
   white-space: nowrap;
   pointer-events: none;
   visibility: hidden;
 }
+/* A mask for the rise-in, deep enough for the y's descender */
+.play-mask {
+  display: block;
+  clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
+}
+.play-word { display: block; }
 
-/* ---------- Cards (Figma component "Card", 244 × 325, shown at 175 × 233) ---------- */
+/* ---------- Cards (Figma component "Card", 244 × 325, shown at 229.7 × 306: --card-scale from main.js) ---------- */
 .table {
   position: absolute;
   inset: 0;
@@ -201,8 +281,8 @@ button {
 }
 .card {
   position: absolute;
-  width: 175.14px;
-  height: 233.28px;
+  width: calc(244px * var(--card-scale, 0.9415));
+  height: calc(325px * var(--card-scale, 0.9415));
   visibility: hidden;
   pointer-events: auto;
 }
@@ -215,16 +295,39 @@ button {
 }
 .card-lift { transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .table.is-live .card:hover .card-lift,
-.table.is-live .card:focus-visible .card-lift { translate: 0 -10px; rotate: -1.7deg; }
-.card:focus-visible { outline: none; }
-.card:focus-visible .card-inner { outline: 3px solid #fff; outline-offset: 6px; }
+.table.is-live .card:focus-within .card-lift { translate: 0 -10px; rotate: -1.7deg; }
+.card-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.card-hit:focus-visible { outline: none; }
+.card:has(.card-hit:focus-visible) .card-inner { outline: 3px solid #fff; outline-offset: 6px; }
+/* "Read more": over the revealed face, in card px (229.7 × 306); --ink = white in Difference over the grey */
+.card-more {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  z-index: 1;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  visibility: hidden;
+}
+.card-more:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .card-inner {
   position: absolute;
   left: 0;
   top: 0;
   width: 244px;
   height: 325px;
-  transform: scale(0.7178);
+  transform: scale(var(--card-scale, 0.9415));
   transform-origin: 0 0;
   perspective: 1400px;
 }
@@ -257,17 +360,42 @@ button {
   width: 208px;
   height: 265px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: center; /* vertical centring only: the text block is always the full width */
   text-align: center;
-  font-family: 'Inter', sans-serif;
-  font-size: 34px;
+  font-size: var(--wish-size, 34px); /* fitted per card by main.js */
   line-height: 1;
   text-transform: uppercase;
   color: #fff;
   mix-blend-mode: difference;
 }
 .wish.echo { visibility: hidden; opacity: 0; }
+/* The quote, after the reveal: above "Read more" */
+.quote {
+  position: absolute;
+  left: 12px;
+  top: 24px;
+  width: 220px; /* 12 px side margins (11 px on screen) */
+  height: 248px; /* down to just above "Read more" */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertical centring only: the text block is always the full width */
+  text-align: center;
+  font-size: var(--quote-size, 19.12px); /* fitted per card by main.js */
+  line-height: 1.1;
+  color: #fff;
+  mix-blend-mode: difference;
+  visibility: hidden;
+}
+/* A fixed width, never sized to its content: SplitText measures its lines here, and a
+   shrink-to-fit box can collapse to the longest word while it is being split. */
+.wish-text,
+.quote-text { display: block; width: 100%; flex: none; overflow-wrap: normal; }
+/* Line masks (splitLines in main.js): deep enough for descenders and the « » */
+.line-mask { overflow: clip; }
+.line { white-space: nowrap; }
+.wish-text .line-mask { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.quote-text .line-mask { padding-bottom: 0.15em; margin-bottom: -0.15em; }
 
 /* ---------- Tarot guide book: two 544 × 725 pages, left page at x 215, right at 758 ---------- */
 .book {
@@ -339,26 +467,37 @@ button {
   line-height: 1;
 }
 .sheet-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.entry {
+.entries {
   position: absolute;
   left: 0;
+  top: 116px;
   width: 544px;
-  height: 108px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* entries every 128 px in Figma; longer copy pushes the next one down */
 }
-.entry-num { position: absolute; left: 68px; top: 0; }
-.entry-title {
-  position: absolute;
-  left: 129px;
-  top: 0;
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 61px 121px 226px; /* number at x 68, title at 129, text at 250 */
+  padding-left: 68px;
+  min-height: 108px;
+}
+.entry-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
   width: 104px;
+}
+.entry-title {
   margin: 0;
   font: inherit;
   text-transform: uppercase;
 }
 .entry-thumb {
-  position: absolute;
-  left: 129px;
-  top: 43px;
+  display: block;
+  flex: none;
   width: 49px;
   height: 65px;
   overflow: hidden;
@@ -370,8 +509,7 @@ button {
   object-fit: cover;
   mix-blend-mode: plus-lighter;
 }
-.entry-text { position: absolute; left: 250px; top: 0; width: 226px; margin: 0; }
-.entry-keys { position: absolute; left: 250px; top: 96px; margin: 0; opacity: 0.6; }
+.entry-text { margin: 0; line-height: 1.15; }
 
 .guide-nav,
 .g-close {
@@ -401,4 +539,5 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .card-lift,
   .cover-btn { transition: none; }
+  .ask.is-open .ask-caret { animation: none; }
 }

@@ -1,72 +1,196 @@
-// The eleven wishes: card faces and tarot guide entries.
-// Only #1 ("Treat yourself kindly") has copy from Figma. The others are PLACEHOLDERS to replace.
+// The eleven cards, in English and French.
+//   title  the main text: the card face, and the entry title in the tarot guide
+//   quote  the secondary text, shown on the card after the reveal (no quotation marks: they are added per language)
+//   text   the reading, in the tarot guide ("Read more")
 // Every card uses the same candles photo until the real photos are ready.
+
+const PHOTO = '/assets/photos/candles.jpg';
 
 export const wishes = [
   {
-    title: 'Treat yourself kindly',
-    text: 'Everything about this card represents balance, the perfect harmony that comes from the union of dualities. Her advice is to test any new waters, before jumping into the deep end.',
-    keys: 'Balance, Harmony, Patience',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'Coincidence is a suspicious character',
+      quote: 'Nothing happens by accident. Especially the things that make no sense at all.',
+      text: 'Something might be trying to reach you. Or perhaps you just took the wrong turn. Either way, stay curious. The universe has questionable humour, but impeccable timing.',
+    },
+    fr: {
+      title: 'Les coïncidences insistent. Ta conscience résiste.',
+      quote: 'Rien n’arrive par hasard. Surtout ce qui ne fait aucun sens.',
+      text: 'Quelque chose essaie de communiquer avec toi. Ou alors tu as simplement pris la mauvaise sortie. Dans les deux cas, reste attentif. L’univers a un humour discutable, mais toujours un excellent sens du timing.',
+    },
   },
   {
-    title: 'Rest without guilt',
-    text: 'This card asks you to put the work down before it asks you to. Rest is not the reward for finishing, it is part of the making. Let the idea steep while you sleep.',
-    keys: 'Stillness, Trust, Renewal',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'You are the glitch and the glitch is you',
+      quote: 'Congratulations. You are both the problem and the solution.',
+      text: 'Stop trying to fit into the program. You might be the very anomaly the program was designed for. Embrace your malfunction. It probably has something to teach you.',
+    },
+    fr: {
+      title: 'Tu es le glitch et le glitch est en toi',
+      quote: 'Félicitations. Tu es à la fois le problème et son architecte.',
+      text: 'Arrête de chercher à rentrer dans le programme. Tu es peut-être précisément l’anomalie pour laquelle il a été créé. Embrasse ton dysfonctionnement. Il a probablement quelque chose à t’apprendre.',
+    },
   },
   {
-    title: 'Call the friend you miss',
-    text: 'A name keeps returning to you for a reason. This card is a small bridge: one message, one call. The distance is usually shorter than it looks from your side.',
-    keys: 'Connection, Memory, Warmth',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'The universe is on do not disturb',
+      quote: 'If you hear nothing, perhaps silence is answering.',
+      text: 'Not everything requires immediate interpretation. Some answers arrive disguised as no answer at all. Let the cosmic voicemail sit and move on to the next episode.',
+    },
+    fr: {
+      title: 'L’univers est en mode silencieux',
+      quote: 'Si tu n’entends rien, c’est peut-être que le silence te répond.',
+      text: 'Tout ne nécessite pas une interprétation immédiate. Certaines réponses arrivent déguisées en absence de réponse. Efface tes messages, tourne la page.',
+    },
   },
   {
-    title: 'Make something just for fun',
-    text: 'The card of the unbriefed project. No client, no deadline, no audience. Follow the thing that makes you curious and see where it goes when nobody is watching.',
-    keys: 'Play, Curiosity, Freedom',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'Your chaos will get you further',
+      quote: 'It’s not a mess. It’s choreography without rehearsal.',
+      text: 'You don’t need to understand everything to be exactly where you need to be. Even galaxies look chaotic up close. Trust the flow.',
+    },
+    fr: {
+      title: 'Ton chaos te mènera loin',
+      quote: 'Ce n’est pas un désordre. C’est une chorégraphie sans répétition.',
+      text: 'Tu n’as pas besoin de tout comprendre pour être exactement là où tu dois être. Même les galaxies ont l’air désorganisées vues de trop près. Laisse le flow t’emporter.',
+    },
   },
   {
-    title: 'Trust the slow way',
-    text: 'Some things only reveal themselves at walking speed. This card favours the long draft, the second look and the patient hand over the quick answer.',
-    keys: 'Patience, Craft, Depth',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'Your mirror has seen things',
+      quote: 'The person you’re looking for is probably staring right back at you.',
+      text: 'Before asking the world who you should become, look at who’s already here. There’s a peculiar freedom in finally dropping the act.',
+    },
+    fr: {
+      title: 'Ton miroir voit l’envers de toi',
+      quote: 'La personne que tu cherches est probablement en train de te regarder.',
+      text: 'Avant de demander au monde qui tu devrais devenir, regarde qui est déjà là. Il y a une étrange liberté à cesser de jouer un personnage devant soi-même.',
+    },
   },
   {
-    title: 'Leave room for luck',
-    text: 'A plan with no gaps has no space for surprise. Drawing this card means loosening the schedule a little, so the happy accident has somewhere to land.',
-    keys: 'Chance, Openness, Surprise',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'Time has misplaced its keys',
+      quote: 'It might be too early. It might be too late. It’s definitely now.',
+      text: 'Waiting for the perfect moment? Bad news: time never got the memo. The only door that opens is the one you decide to push. Need a hammer?',
+    },
+    fr: {
+      title: 'Le temps a perdu ses clés',
+      quote: 'Il est peut-être trop tôt. Il est peut-être trop tard. Il est surtout maintenant.',
+      text: 'Tu attends le moment parfait? Mauvaise nouvelle: le temps n’a pas reçu le mémo. La seule porte qui s’ouvre est celle que tu décides de pousser. Besoin d’un marteau?',
+    },
   },
   {
-    title: 'Ask the bigger question',
-    text: 'You already know the safe answer. This card points past it, to the question that feels slightly too large. Ask it out loud and watch the room change.',
-    keys: 'Courage, Vision, Wonder',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'Your bright soul has a dark sense of humour',
+      quote: 'Even your existential crises have a purpose. Probably.',
+      text: 'What if you could laugh a little at the things you take so seriously? Enlightenment doesn’t have to be solemn. Sometimes it shows up with an inappropriate joke or a slightly unsettling laugh.',
+    },
+    fr: {
+      title: 'Ton âme brille d’un humour noir',
+      quote: 'Même tes crises existentielles ont une raison d’être. Probablement.',
+      text: 'Et si tu pouvais rire un peu de ce que tu prends si sérieusement? L’illumination n’est pas solennelle. Parfois, elle arrive avec une blague déplacée ou un petit rire inquiétant.',
+    },
   },
   {
-    title: 'Keep one evening free',
-    text: 'An empty evening is a rare object. Guard it. This card promises that nothing urgent will happen if you keep one night a week entirely for yourself.',
-    keys: 'Space, Ease, Presence',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'We are all the same kind of strange',
+      quote: 'You’re not weird. You’re weirder together.',
+      text: 'Beneath the daily costumes, habits and tiny neuroses, we’re all made of the same slightly confused stardust. Connection begins when we stop pretending to be normal.',
+    },
+    fr: {
+      title: 'Nous venons tous du même étrange',
+      quote: 'Tu n’es pas bizarre. Tu es aussi bizarre que les autres.',
+      text: 'Derrière les costumes du quotidien, les habitudes et les petites névroses, nous sommes tous faits de la même poussière d’étoiles confuse. La connexion commence quand on arrête de prétendre à la normalité.',
+    },
   },
   {
-    title: 'Finish what you love',
-    text: 'Somewhere there is a half-made thing you still think about. This card is the nudge to return to it and carry it, gently, all the way to the end.',
-    keys: 'Devotion, Focus, Completion',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'The signal is hiding in the noise',
+      quote: 'Your intuition just sent you a text. It’s time to check.',
+      text: 'A feeling, an idea, an unlikely encounter. Not everything is a sign, but anything can invite you to see things differently. Learn to tell the difference between intuition and your brain running on twelve coffees.',
+    },
+    fr: {
+      title: 'Le signal est dans le bruit',
+      quote: 'Ton intuition vient de t’envoyer un texto. Comprend le message.',
+      text: 'Une sensation, une idée, une rencontre improbable. Tout n’est pas un signe, mais tout peut devenir une invitation à regarder autrement. Fais le tri entre l’intuition et ton cerveau qui est trop buzzé de tes 12 cafés.',
+    },
   },
   {
-    title: 'Let it be easy',
-    text: 'Not every good thing has to be hard won. This card suggests that the simplest path may also be the right one, and that ease is not the same as cutting corners.',
-    keys: 'Lightness, Flow, Acceptance',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'The portal is slightly crooked',
+      quote: 'You asked for a revelation. Here’s a detour.',
+      text: 'The path that looks nothing like your plan might be the one that brings you closer to yourself. Not every doorway is majestic. Some look suspiciously like a basement entrance.',
+    },
+    fr: {
+      title: 'Le portail s’invite de travers',
+      quote: 'Tu voulais une révélation. Voici un détour.',
+      text: 'Le chemin qui ne ressemble à rien de prévu peut être celui qui te rapproche de toi-même. Toutes les portes ne sont pas magistrales. Certaines ont l’air d’une entrée de sous-sol.',
+    },
   },
   {
-    title: 'Say yes to the next thing',
-    text: 'The last card of the deck faces forward. Whatever arrives next, an invitation, a detour, a strange idea, meet it with a yes and see what eleven more years bring.',
-    keys: 'Momentum, Optimism, Beginnings',
-    photo: '/assets/photos/candles.jpg',
+    photo: PHOTO,
+    en: {
+      title: 'Synchronicity made a typo',
+      quote: 'The message might be misspelled. The timing is perfect.',
+      text: 'Not everything arrives in the expected form. Make room for mistakes, contradictions and improbable coincidences. Meaning isn’t always where you ordered it.',
+    },
+    fr: {
+      title: 'La synchronicité a fait une faute',
+      quote: 'Le message est peut-être mal écrit. Le timing est parfait.',
+      text: 'Tout ne se présente pas sous la forme attendue. Laisse une place aux erreurs, aux contradictions et aux coïncidences improbables. Le sens n’est pas toujours là où tu l’avais commandé.',
+    },
   },
 ];
+
+// Interface copy. The French strings outside the cards are drafts: have them checked.
+export const ui = {
+  en: {
+    lede: 'After 11 years of imagining the future, Baillat Studio invites you to predict yours. Let’s play the Oracle of Eleven Wishes.',
+    motto: ['Cosmic Nonsense.', 'Sporadic Truths.'],
+    play: 'Play',
+    playLabel: 'Play the Oracle of Eleven Wishes',
+    ask: 'Ask the Universe something',
+    askLabel: 'Ask the Universe something, then press Enter',
+    readMore: 'Read more',
+    quote: (q) => `“${q}”`,
+    cardDown: (n) => `Card ${n}, face down`,
+    card: (n) => `Card ${n}`,
+    openGuide: 'Open the tarot guide',
+    guidePages: 'Tarot guide pages',
+    prev: '← Previous',
+    next: 'Next →',
+    close: 'Close',
+    language: 'Language',
+  },
+  fr: {
+    lede: 'Après 11 ans à imaginer le futur, Baillat Studio t’invite à prédire le tien. Viens consulter l’Oracle des Eleven Wishes.',
+    motto: ['Absurdités cosmiques.', 'Vérités sporadiques.'],
+    play: 'Jouer',
+    playLabel: 'Consulter l’Oracle des Eleven Wishes',
+    ask: 'Pose une question à l’Univers',
+    askLabel: 'Pose une question à l’Univers, puis appuie sur Entrée',
+    readMore: 'Lire la suite',
+    // Non-breaking spaces inside the guillemets, so « and » never sit alone on a line.
+    quote: (q) => `«\u00A0${q}\u00A0»`,
+    cardDown: (n) => `Carte ${n}, face cachée`,
+    card: (n) => `Carte ${n}`,
+    openGuide: 'Ouvrir le guide du tarot',
+    guidePages: 'Pages du guide du tarot',
+    prev: '← Précédent',
+    next: 'Suivant →',
+    close: 'Fermer',
+    language: 'Langue',
+  },
+};
+
+export const LANGS = ['en', 'fr'];
