@@ -1,7 +1,7 @@
 // The eleven cards, in English and French.
-//   title  the main text: the card face, and the entry title in the tarot guide
+//   title  the main text: the card face, and the entry title in the oracle guide
 //   quote  the secondary text, shown on the card after the reveal (no quotation marks: they are added per language)
-//   text   the reading, in the tarot guide ("Read more")
+//   text   the reading, in the oracle guide ("Read more")
 // Every card uses the same candles photo until the real photos are ready.
 
 const PHOTO = '/assets/photos/candles.jpg';
@@ -158,37 +158,41 @@ export const ui = {
     lede: 'After 11 years of imagining the future, Baillat Studio invites you to predict yours. Let’s play the Oracle of Eleven Wishes.',
     motto: ['Cosmic Nonsense.', 'Sporadic Truths.'],
     play: 'Play',
+    press: 'Press anywhere to begin.',
+    question: 'Ask the Universe something',
     playLabel: 'Play the Oracle of Eleven Wishes',
-    ask: 'Ask the Universe something',
-    askLabel: 'Ask the Universe something, then press Enter',
     readMore: 'Read more',
     quote: (q) => `“${q}”`,
     cardDown: (n) => `Card ${n}, face down`,
     card: (n) => `Card ${n}`,
-    openGuide: 'Open the tarot guide',
-    guidePages: 'Tarot guide pages',
-    prev: '← Previous',
-    next: 'Next →',
+    openGuide: 'Open the oracle guide',
+    guidePages: 'Oracle guide pages',
+    prev: 'Previous pages',
+    next: 'Next pages',
     close: 'Close',
+    entry: (n, total) => `${n} / ${total}`,
+    showEntry: (n) => `Show entry ${n}`,
     language: 'Language',
   },
   fr: {
     lede: 'Après 11 ans à imaginer le futur, Baillat Studio t’invite à prédire le tien. Viens consulter l’Oracle des Eleven Wishes.',
     motto: ['Absurdités cosmiques.', 'Vérités sporadiques.'],
     play: 'Jouer',
+    press: 'Touche n’importe où pour commencer.',
+    question: 'Une question pour l’Univers\u00A0?',
     playLabel: 'Consulter l’Oracle des Eleven Wishes',
-    ask: 'Pose une question à l’Univers',
-    askLabel: 'Pose une question à l’Univers, puis appuie sur Entrée',
     readMore: 'Lire la suite',
     // Non-breaking spaces inside the guillemets, so « and » never sit alone on a line.
     quote: (q) => `«\u00A0${q}\u00A0»`,
     cardDown: (n) => `Carte ${n}, face cachée`,
     card: (n) => `Carte ${n}`,
-    openGuide: 'Ouvrir le guide du tarot',
-    guidePages: 'Pages du guide du tarot',
-    prev: '← Précédent',
-    next: 'Suivant →',
+    openGuide: 'Ouvrir le guide de l’oracle',
+    guidePages: 'Pages du guide de l’oracle',
+    prev: 'Pages précédentes',
+    next: 'Pages suivantes',
     close: 'Fermer',
+    entry: (n, total) => `${n} / ${total}`,
+    showEntry: (n) => `Afficher l’entrée ${n}`,
     language: 'Langue',
   },
 };
