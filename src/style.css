@@ -103,10 +103,17 @@ button {
   clip-path: inset(0 -60px);
 }
 .reel { position: absolute; inset: 0; }
+/* The glyph box fills the whole slot, and the padding puts the line where the Figma text box is.
+   Safari works out a composited layer's size from the font's default (TALL 100) glyphs. The TALL axis
+   stretches the digits upward, so a box that only covered the 660 line cut off the top half of every
+   digit on iOS. Now the box itself reaches the slot top and covers the stretched ink. */
 .glyph {
   position: absolute;
   left: 0;
-  top: 302.31px; /* Figma text box top 412.31 − slot top 110 */
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding-top: 302.31px; /* Figma text box top 412.31 − slot top 110 */
   font-family: 'Quarz Tall', serif;
   font-size: 660px;
   line-height: 660px;
