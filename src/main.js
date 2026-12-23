@@ -102,7 +102,9 @@ function fit() {
     view.pcx = view.ox + (W / 2) * view.s;
     view.pcy = view.oy + (H / 2) * view.s;
   }
-  view.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // The pattern canvas at the screen's full pixel density, up to 3 (an iPhone is 3×): capped at 2, a phone
+  // drew it at two thirds of its pixels and the browser enlarged it, so "Eleven Wishes" came out soft.
+  view.dpr = Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = Math.round(w * view.dpr);
   canvas.height = Math.round(h * view.dpr);
   root.classList.toggle('is-mobile', view.mobile);
