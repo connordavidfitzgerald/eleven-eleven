@@ -480,7 +480,7 @@ function layoutLanding() {
     playHome.x = l1.lede.left + l1.lede.width / 2;
     playHome.y = (HEADER_CLEAR + ledeTop) / 2;
   }
-  if (!follow.on) gsap.set(playEl, playHome);
+  if (!follow.on) gsap.set(playEl, cursorWord === 'question' ? questionHome() : playHome);
 }
 
 // The widest of "Play" and the question, in em, across both languages.
@@ -1733,6 +1733,10 @@ window.addEventListener('pointermove', (e) => {
 let cursorWord = 'play';
 const cursorText = () => (cursorWord === 'question' ? T.question : T.play);
 
+// Where the question shows when it doesn't follow a pointer. On a phone the middle of the screen: the 1s
+// and the motto it would sit between have left by then. Elsewhere where "Play" rested.
+const questionHome = () => (view.mobile ? { x: viewW() / 2, y: viewH() / 2 } : { x: playHome.x, y: playHome.y });
+
 // Once "Play" has lifted out of its mask, "Ask the Universe something" rises into the same mask,
 // the way "Play" came in, and carries on following the pointer (on touch it stays where "Play" rested).
 // In Difference mode it reads black on white and stays legible over the pattern.
@@ -1742,9 +1746,10 @@ function showQuestion() {
   playEl.classList.add('is-question');
   // On a phone "Play" was never shown: the question is the first word to appear here.
   gsap.set(playEl, { autoAlpha: 1 });
-  if (!follow.on) gsap.set(playEl, { x: playHome.x, y: playHome.y });
+  const home = questionHome();
+  if (!follow.on) gsap.set(playEl, home);
   // Re-clamp to the wider word so it doesn't open off the side of the window.
-  playX(follow.on && follow.seen ? pointer.x : playHome.x);
+  playX(follow.on && follow.seen ? pointer.x : home.x);
   return gsap.fromTo(playWord, { yPercent: 130 }, { yPercent: 0, duration: 1.1, ease: 'power4.out' });
 }
 
