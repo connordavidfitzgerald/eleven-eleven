@@ -495,7 +495,7 @@ function splitLede() {
   for (const span of lede.children) {
     let i = 0;
     for (const p of span.querySelectorAll('.lede-p')) {
-      const split = SplitText.create(p, { type: 'lines', mask: 'lines' });
+      const split = SplitText.create(p, { type: 'lines', mask: 'lines', linesClass: 'lede-line' });
       split.lines.forEach((line) => {
         line.style.translate = `0 calc(var(--l${Math.min(i++, LEDE_LINES - 1)}, 105) * 1%)`;
       });
@@ -1832,7 +1832,7 @@ function play() {
     const line = el.querySelectorAll('.m-line')[k];
     return line ? [...line.querySelectorAll('.m-char')] : [];
   }));
-  const exitChars = { yPercent: -110, duration: 0.5, ease: 'power3.in', stagger: { each: 0.015, from: 'end' } };
+  const exitChars = { yPercent: -140, duration: 0.5, ease: 'power3.in', stagger: { each: 0.015, from: 'end' } };
 
   gsap.timeline()
     // "Play" lifts out of its mask; the question rises into it as the 11:11 leaves (clockOut) and

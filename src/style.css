@@ -103,23 +103,23 @@ button {
   clip-path: inset(0 -60px);
 }
 .reel { position: absolute; inset: 0; }
-/* The glyph box fills the whole slot, and the padding puts the line where the Figma text box is.
-   Safari works out a composited layer's size from the font's default (TALL 100) glyphs. The TALL axis
-   stretches the digits upward, so a box that only covered the 660 line cut off the top half of every
-   digit on iOS. Now the box itself reaches the slot top and covers the stretched ink. */
+/* The glyph box fills the whole slot. Safari sizes a text's paint area from the font's ascent and
+   its default (TALL 100) glyphs, but the TALL axis stretches the digits upward. A box that only covered
+   the 660 line cut the tops off on iOS. No will-change either: a layer of its own was sized the same way. */
 .glyph {
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
-  padding-top: 302.31px; /* Figma text box top 412.31 − slot top 110 */
   font-family: 'Quarz Tall', serif;
   font-size: 660px;
-  line-height: 660px;
+  /* The line box itself spans the slot, from its top edge: Safari limits a text's paint to its line
+     box plus the font's ascent, and the TALL digits reach far above that ascent. 1264.62 keeps the
+     Figma baseline: the 660 line at 302.31 (text box top 412.31 − slot top 110) put it at 823.71. */
+  line-height: 1264.62px;
   font-variation-settings: 'TALL' var(--tall, 186); /* set by main.js: fits the intro to the window */
   white-space: pre;
-  will-change: transform;
 }
 .colon {
   position: absolute;
@@ -173,6 +173,15 @@ button {
   line-height: 21px;
 }
 .lede-p { display: block; }
+/* SplitText line masks (the invitation and the motto): the lines are set solid (line-height 1 on the
+   phone and in the motto), so a line box is shallower than the type, and a mask sized to it clipped
+   descenders (the p of "Sporadic", the y of "years") and accents. Each line is padded to the depth of
+   the type and its mask pulled back by the same amount, so nothing moves, but the mask is deep enough.
+   The rise-in and exit offsets (± 105 %) are of the padded line, so they still clear the deeper mask. */
+.lede-line,
+.m-line { padding: 0.12em 0 0.22em; }
+.lede-line-mask,
+.m-line-mask { margin: -0.12em 0 -0.22em; }
 /* On a phone the invitation hangs from the top, under the header, and ends "Press anywhere to begin." */
 .is-mobile .lede { align-items: start; font-size: 16px; line-height: 16px; }
 .lede-press { margin-top: 16px; }
