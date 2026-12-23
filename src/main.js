@@ -132,9 +132,9 @@ const ONE = ADVANCE[1] * UNIT; // every slot is as wide as a "1"
 // Height of a "1" in font units = 635 at TALL 100, + 6.35 per step (1181 at 186, Figma's value).
 const TALL_FIGMA = 186;
 const inkHeight = (tall) => (635 + (tall - 100) * 6.35) * UNIT; // px at 660 px
-const SLOT_TOP = 110; // frame y of a slot's top edge (the 6 reaches up to y 125)
+const SLOT_TOP = 30; // frame y of a slot's top edge: 80 above Figma's 110, so the tallest digits have room on top (the 6 reaches up to y 125)
 const SLOT_BASELINE = 933.7 - SLOT_TOP; // the INTRO baseline, measured from the slot top
-const PITCH = 900; // reel spacing: one digit leaves the slot entirely before the next one arrives
+const PITCH = 1000; // reel spacing: one digit leaves the slot entirely before the next one arrives
 // INTRO frame at 11:11: "11" centred on x 318, "11" ending at x 1465, 7 % tracking.
 const INTRO_X = [318 - ONE - TRACK / 2, 318 + TRACK / 2, 1465 - 2 * ONE - TRACK, 1465 - ONE];
 const COLON_INTRO = { x: 715.58, y: 384.8, h: 394.21 };
