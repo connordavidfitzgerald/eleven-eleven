@@ -422,6 +422,16 @@ body.is-playing .brand { cursor: pointer; }
   -webkit-backface-visibility: hidden;
 }
 .leaf-back { transform: rotateY(180deg); }
+/* As a page lifts off the spine (hover hint, turn) it catches a soft shade near the spine */
+#turner .leaf-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0) 45%);
+  opacity: var(--lift, 0);
+}
+#turner .leaf-back::after { background: linear-gradient(270deg, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0) 45%); }
 
 /* Click targets over each page once the book is open: left turns back, right turns forward */
 .g-turn {

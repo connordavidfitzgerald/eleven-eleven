@@ -2,13 +2,12 @@
 //   title  the main text: the card face, and the entry title in the oracle guide
 //   quote  the secondary text, shown on the card after the reveal (no quotation marks: they are added per language)
 //   text   the reading, in the oracle guide ("Read more")
-// Every card uses the same candles photo until the real photos are ready.
 
-const PHOTO = '/assets/photos/candles.jpg';
+const photo = (name) => `/assets/photos/${name}.jpg`;
 
 export const wishes = [
   {
-    photo: PHOTO,
+    photo: photo('snake-chain'),
     en: {
       title: 'Coincidence is a suspicious character',
       quote: 'Nothing happens by accident. Especially the things that make no sense at all.',
@@ -21,7 +20,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('crochet-usb-c'),
     en: {
       title: 'You are the glitch and the glitch is you',
       quote: 'Congratulations. You are both the problem and the solution.',
@@ -34,7 +33,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('matchstick-swab'),
     en: {
       title: 'The universe is on do not disturb',
       quote: 'If you hear nothing, perhaps silence is answering.',
@@ -47,7 +46,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('twisted-spoon'),
     en: {
       title: 'Your chaos will get you further',
       quote: 'It’s not a mess. It’s choreography without rehearsal.',
@@ -60,7 +59,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('nail-zipper'),
     en: {
       title: 'Your mirror has seen things',
       quote: 'The person you’re looking for is probably staring right back at you.',
@@ -73,7 +72,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('lockpick-key'),
     en: {
       title: 'Time has misplaced its keys',
       quote: 'It might be too early. It might be too late. It’s definitely now.',
@@ -86,7 +85,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('candles-2'),
     en: {
       title: 'Your bright soul has a dark sense of humour',
       quote: 'Even your existential crises have a purpose. Probably.',
@@ -99,7 +98,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('olives-knit'),
     en: {
       title: 'We are all the same kind of strange',
       quote: 'You’re not weird. You’re weirder together.',
@@ -112,7 +111,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('knives'),
     en: {
       title: 'The signal is hiding in the noise',
       quote: 'Your intuition just sent you a text. It’s time to check.',
@@ -125,7 +124,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('straw-flute'),
     en: {
       title: 'The portal is slightly crooked',
       quote: 'You asked for a revelation. Here’s a detour.',
@@ -138,7 +137,7 @@ export const wishes = [
     },
   },
   {
-    photo: PHOTO,
+    photo: photo('pocket-watch-lure'),
     en: {
       title: 'Synchronicity made a typo',
       quote: 'The message might be misspelled. The timing is perfect.',

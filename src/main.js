@@ -845,7 +845,7 @@ function splitLines(el) {
 }
 
 // Seconds the quote stays up before the card turns to its photo: long enough to read it.
-const readTime = (text) => 2.5 + text.length * 0.04;
+const readTime = (text) => 1.5 + text.length * 0.04;
 
 function showMore(card, tl, at) {
   tl.fromTo(card.more, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out' }, at)
@@ -1169,6 +1169,10 @@ function closeGuide() {
 function guideSettled() {
   guideBusy = false;
   if (guideOpen) layoutGuide();
+  if (guideOpen && guideKind === 'book') {
+    if (nextBtn.matches(':hover')) peekStart(1);
+    else if (prevBtn.matches(':hover')) peekStart(-1);
+  }
 }
 
 // ---------------------------------------------------------------- Book
@@ -1205,6 +1209,50 @@ function openBook(index) {
   showGuideNav(tl, 1.45);
 }
 
+// ---------------------------------------------------------------- Page-turn hint
+// On a mouse, hovering a page lifts it a few degrees off the spine, the start of a turn, so the next
+// page shows beneath its edge. It is the real turning leaf (set up as turnPage would), so a click
+// carries straight on from the lift.
+const PEEK_ANGLE = 9;
+const peek = { dir: 0, tween: null };
+// Sets up the turning leaf and the page beneath it for a turn in `dir` (as turnPage needs them).
+function stageTurn(dir) {
+  const forward = dir > 0;
+  const target = spread + dir;
+  fill(turnerFront, forward ? spread * 2 + 1 : target * 2 + 1);
+  fill(turnerBack, forward ? target * 2 : spread * 2);
+  fill(forward ? pageRight : pageLeft, forward ? target * 2 + 1 : target * 2);
+  gsap.set(turner, { rotationY: forward ? 0 : -180, '--lift': 0, autoAlpha: 1 });
+}
+const canPeek = (dir) => !reducedMotion && guideOpen && !guideBusy && guideKind === 'book'
+  && spread + dir >= 0 && spread + dir < spreads;
+function peekStart(dir) {
+  if (!canPeek(dir)) return;
+  if (peek.dir !== dir) {
+    peekEnd(true);
+    stageTurn(dir);
+    peek.dir = dir;
+  }
+  peek.tween?.kill();
+  const rest = dir > 0 ? 0 : -180;
+  peek.tween = gsap.to(turner, { rotationY: rest - dir * PEEK_ANGLE, '--lift': 1, duration: 0.7, ease: 'power3.out' });
+}
+// Lays the page back down; once it is flat, the spread is put back as it was.
+function peekEnd(now = false) {
+  if (!peek.dir) return;
+  const dir = peek.dir;
+  peek.tween?.kill();
+  const restore = () => {
+    peek.dir = 0;
+    peek.tween = null;
+    if (dir > 0) fill(pageRight, spread * 2 + 1);
+    else fill(pageLeft, spread * 2);
+    gsap.set(turner, { autoAlpha: 0, '--lift': 0 });
+  };
+  if (now) { restore(); return; }
+  peek.tween = gsap.to(turner, { rotationY: dir > 0 ? 0 : -180, '--lift': 0, duration: 0.45, ease: 'power2.inOut', onComplete: restore });
+}
+
 function turnPage(dir) {
   if (!guideOpen || guideBusy || guideKind !== 'book') return;
   const target = spread + dir;
@@ -1213,15 +1261,20 @@ function turnPage(dir) {
   const tl = gsap.timeline({ onComplete: guideSettled });
 
   // Forward: the right page lifts and turns over onto the left; the next spread lies beneath it.
-  // Back: the left page turns back over onto the right.
+  // Back: the left page turns back over onto the right. From a hover lift it carries on from there,
+  // and the page beneath is already showing, so it doesn't fade in again.
   const forward = dir > 0;
-  fill(turnerFront, forward ? spread * 2 + 1 : target * 2 + 1);
-  fill(turnerBack, forward ? target * 2 : spread * 2);
-  const under = forward ? pageRight : pageLeft;
-  fill(under, forward ? target * 2 + 1 : target * 2);
-  gsap.set(turner, { rotationY: forward ? 0 : -180, autoAlpha: 1 });
-  const incoming = entriesOf(under);
-  tl.to(turner, { rotationY: forward ? -180 : 0, duration: 1.1, ease: 'power2.inOut' })
+  const lifted = peek.dir === dir;
+  if (lifted) {
+    peek.tween?.kill();
+    peek.dir = 0;
+    peek.tween = null;
+  } else {
+    peekEnd(true);
+    stageTurn(dir);
+  }
+  const incoming = lifted ? [] : entriesOf(forward ? pageRight : pageLeft);
+  tl.to(turner, { rotationY: forward ? -180 : 0, '--lift': 0, duration: lifted ? 1 : 1.1, ease: lifted ? 'power2.out' : 'power2.inOut' })
     .add(() => {
       if (forward) fill(pageLeft, target * 2);
       else fill(pageRight, target * 2 + 1);
@@ -1235,6 +1288,7 @@ function turnPage(dir) {
 }
 
 function closeBook() {
+  peekEnd(true);
   guideBusy = true;
   setTurnable(false);
   fill(coverBack, spread * 2);
@@ -1533,6 +1587,7 @@ brochure.addEventListener('dragstart', (e) => e.preventDefault());
 // the same entry. Mid-animation, the switch waits for the animation to end (guideSettled).
 function layoutGuide() {
   if (!guideOpen || guideBusy) return;
+  if (guideStrip() && guideKind === 'book') peekEnd(true);
   const want = guideStrip() ? 'strip' : 'book';
   if (want === guideKind) {
     if (guideKind === 'strip') renderStrip();
@@ -1573,6 +1628,10 @@ function layoutGuide() {
 coverBtn.addEventListener('click', () => openGuide(0));
 nextBtn.addEventListener('click', () => turnPage(1));
 prevBtn.addEventListener('click', () => turnPage(-1));
+[[nextBtn, 1], [prevBtn, -1]].forEach(([btn, dir]) => {
+  btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') peekStart(dir); });
+  btn.addEventListener('pointerleave', () => { if (peek.dir === dir) peekEnd(); });
+});
 closeBtn.addEventListener('click', closeGuide);
 // A click anywhere off the open book closes it. Tested by position, not target, so a click on a
 // disabled turn button (first or last page) still counts as on the book. The header, page count
@@ -1800,9 +1859,9 @@ function play() {
       gsap.set([motto, clockEl], { autoAlpha: 0 });
     }, 'clockOut+=0.7')
     // The question lifts out the way "Play" did, just before the pattern starts.
-    .add(hideQuestion, 'clockOut+=1.8')
+    .add(hideQuestion, 'clockOut+=2.3')
     // A slight beat after the question starts lifting out, then the grey and the pattern.
-    .add(release, 'clockOut+=2.1');
+    .add(release, 'clockOut+=2.6');
 }
 
 // Seconds after the fan-out starts that act 2 takes over: early, while the column still scrolls.
@@ -1986,6 +2045,7 @@ function refreshGuide() {
     updateNav();
     return;
   }
+  peekEnd(true);
   fill(pageLeft, spread * 2);
   fill(pageRight, spread * 2 + 1);
 }
