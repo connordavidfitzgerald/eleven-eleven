@@ -778,6 +778,7 @@ const cards = wishes.map((wish, i) => {
       <button class="card-more" type="button" tabindex="-1"></button>
     </span>`;
   tableEl.append(el);
+  gsap.set(el.querySelector('.card-more'), { xPercent: -50, transformOrigin: '50% 100%' }); // centred on the card
   const face = el.querySelector('.face-wish');
   return {
     el,
@@ -922,6 +923,17 @@ function zoomTarget(card) {
   };
 }
 
+// A card brought forward is scaled up as a whole, and Safari draws its small "Read more" at the size it
+// has in the card, then enlarges that: blurry. So "Read more" is set at its size on screen (--more-zoom:
+// the card's zoom × the stage scale, for its font size in style.css) and scaled back down into the card
+// here, and stays sharp. GSAP owns its transform (centring, the nudge, this scale): it would fold CSS
+// translate / scale into its own transform once and freeze them.
+function setMoreZoom(card, zoom = zoomTarget(card).scale * view.s) {
+  if (zoom === 1) card.el.style.removeProperty('--more-zoom');
+  else card.el.style.setProperty('--more-zoom', String(zoom));
+  gsap.set(card.more, { scale: 1 / zoom });
+}
+
 function setZoomed(card) {
   zoomed = card;
   tableEl.classList.toggle('is-zoomed', !!card);
@@ -963,6 +975,7 @@ function settleCard(card, fade) {
     gsap.set(card.photo, { autoAlpha: 1 });
     gsap.set([card.more, card.quote.parentElement], { autoAlpha: 0 });
     card.more.tabIndex = -1;
+    setMoreZoom(card, 1);
     card.busy = false;
     if (zoomed === card) setZoomed(null);
     if (card.langPending) {
@@ -1014,6 +1027,7 @@ function revealCard(card) {
   // 0. A small card comes forward first; it starts to turn over as it arrives.
   if (zoom) {
     setZoomed(card);
+    setMoreZoom(card);
     tl.to(card.el, {
       x: () => zoomTarget(card).x,
       y: () => zoomTarget(card).y,
@@ -1072,7 +1086,10 @@ function layoutTable() {
   });
   if (coverOnTable) gsap.set(cover, coverTable());
   const tl = zoomed?.tl;
-  if (tl && !zoomed.hurrying && tl.time() >= ZOOM_IN && tl.time() < tl.labels.zoomOut) gsap.set(zoomed.el, zoomTarget(zoomed));
+  if (tl && !zoomed.hurrying && tl.time() >= ZOOM_IN && tl.time() < tl.labels.zoomOut) {
+    gsap.set(zoomed.el, zoomTarget(zoomed));
+    setMoreZoom(zoomed);
+  }
 }
 
 // Idle: every few seconds one face-down card nudges (Figma states Nudge L / Nudge R).

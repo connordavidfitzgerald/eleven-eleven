@@ -320,10 +320,11 @@ body.is-playing .brand { cursor: pointer; }
   position: absolute;
   left: 50%;
   bottom: calc(25.49px * var(--card-scale, 0.9415));
-  translate: -50% 0;
-  z-index: 1;
+  z-index: 1; /* centred by main.js (xPercent −50): GSAP owns its transform */
   color: var(--ink);
-  font-size: calc(14.87px * var(--card-scale, 0.9415));
+  /* --more-zoom (main.js: setMoreZoom): on a card brought forward, set at its size on screen and scaled
+     back down by main.js, so Safari doesn't enlarge a small rendering of it. */
+  font-size: calc(14.87px * var(--card-scale, 0.9415) * var(--more-zoom, 1));
   line-height: 1;
   white-space: nowrap;
   text-decoration: underline;
@@ -331,7 +332,7 @@ body.is-playing .brand { cursor: pointer; }
   text-decoration-thickness: max(0.07em, 0.5px);
   visibility: hidden;
 }
-.card-more:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.card-more:focus-visible { outline: calc(1px * var(--more-zoom, 1)) solid var(--ink); outline-offset: calc(4px * var(--more-zoom, 1)); }
 .card-inner {
   position: absolute;
   left: 0;
