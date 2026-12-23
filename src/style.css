@@ -101,6 +101,10 @@ button {
   width: 300px;
   height: 890px;
   clip-path: inset(0 -60px);
+  /* The same clip again, top and bottom only, as overflow: Safari's clip-path let the digit waiting below
+     the slot show through. overflow: clip (unlike hidden) can clip one axis and leave the other visible. */
+  overflow-x: visible;
+  overflow-y: clip;
 }
 .reel { position: absolute; inset: 0; }
 /* The glyph box fills the whole slot. Safari sizes a text's paint area from the font's ascent and

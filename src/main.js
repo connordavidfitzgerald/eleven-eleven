@@ -225,6 +225,13 @@ function setGlyph(slot, i, ch, y) {
   }
   const x = (ONE - ADVANCE[Number(ch)] * UNIT) * ALIGN[slot.index];
   glyph.style.transform = `translate(${x}px, ${y}px)`;
+  // A glyph a whole PITCH away (the next digit, waiting below) is out of the slot: don't paint it at all.
+  // Safari let a sliver of it show under the clock; the slot's clip alone isn't relied on.
+  const away = Math.abs(y) >= PITCH;
+  if (glyph.away !== away) {
+    glyph.away = away;
+    glyph.style.visibility = away ? 'hidden' : '';
+  }
 }
 
 function renderClock() {
