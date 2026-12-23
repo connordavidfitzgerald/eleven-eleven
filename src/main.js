@@ -134,6 +134,9 @@ const TALL_FIGMA = 186;
 const inkHeight = (tall) => (635 + (tall - 100) * 6.35) * UNIT; // px at 660 px
 const SLOT_TOP = 30; // frame y of a slot's top edge: 80 above Figma's 110, so the tallest digits have room on top (the 6 reaches up to y 125)
 const SLOT_BASELINE = 933.7 - SLOT_TOP; // the INTRO baseline, measured from the slot top
+// A slot is SLOT_PAD wider than a "1" on each side, for the outer digits (aligned to the margins) that
+// are wider than a 1: the reel sits SLOT_PAD in, so a slot is placed SLOT_PAD × scale left of its digit.
+const SLOT_PAD = 60;
 const PITCH = 1000; // reel spacing: one digit leaves the slot entirely before the next one arrives
 // INTRO frame at 11:11: "11" centred on x 318, "11" ending at x 1465, 7 % tracking.
 const INTRO_X = [318 - ONE - TRACK / 2, 318 + TRACK / 2, 1465 - 2 * ONE - TRACK, 1465 - ONE];
@@ -276,7 +279,7 @@ function introLayout() {
   const colonH = COLON_INTRO.h * (inkHeight(tall) / inkHeight(TALL_FIGMA));
   return {
     tall,
-    slots: INTRO_REL.map((dx) => ({ x: left + dx * k, y: baseline - SLOT_BASELINE * k, scale: k })),
+    slots: INTRO_REL.map((dx) => ({ x: left + (dx - SLOT_PAD) * k, y: baseline - SLOT_BASELINE * k, scale: k })),
     colon: { x: left + COLON_REL_X * k, y: baseline - COLON_CENTRE * digitH - (colonH * k) / 2, scale: k, height: colonH },
   };
 }
@@ -287,7 +290,7 @@ function clockAt({ left, baseline, scale, offsets, colonX, colonScale, tall = TA
   const colonH = COLON_INTRO.h * (inkHeight(tall) / DIGIT);
   return {
     tall,
-    slots: offsets.map((dx) => ({ x: left + dx, y: baseline - SLOT_BASELINE * scale, scale })),
+    slots: offsets.map((dx) => ({ x: left + dx - SLOT_PAD * scale, y: baseline - SLOT_BASELINE * scale, scale })),
     colon: { x: colonX, y: baseline - COLON_LANDING * digitH - (colonH * colonScale) / 2, scale: colonScale, height: colonH },
   };
 }

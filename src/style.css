@@ -93,20 +93,19 @@ button {
   pointer-events: none;
   visibility: hidden;
 }
-/* A slot clips one digit. It is 970 tall (frame y 30–1000): room above the 6's top, and for the 9's tail. */
+/* A slot clips one digit. It is 970 tall (frame y 30–1000): room above the 6's top, and for the 9's tail.
+   It is 60 wider than the reel on each side (SLOT_PAD in main.js): the outer digits are aligned to the
+   margins, so a digit wider than a 1 reaches past its reel. The slot clips with plain overflow: Safari
+   let the digit waiting below show through a clip-path, and clipped both axes with overflow-y alone. */
 .slot {
   position: absolute;
   left: 0;
   top: 0;
-  width: 300px;
+  width: 420px;
   height: 970px;
-  clip-path: inset(0 -60px);
-  /* The same clip again, top and bottom only, as overflow: Safari's clip-path let the digit waiting below
-     the slot show through. overflow: clip (unlike hidden) can clip one axis and leave the other visible. */
-  overflow-x: visible;
-  overflow-y: clip;
+  overflow: clip;
 }
-.reel { position: absolute; inset: 0; }
+.reel { position: absolute; top: 0; bottom: 0; left: 60px; width: 300px; }
 /* The glyph box fills the whole slot. Safari sizes a text's paint area from the font's ascent and
    its default (TALL 100) glyphs, but the TALL axis stretches the digits upward. A box that only covered
    the 660 line cut the tops off on iOS. No will-change either: a layer of its own was sized the same way. */
