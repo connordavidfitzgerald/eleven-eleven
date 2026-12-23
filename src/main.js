@@ -808,10 +808,30 @@ function renderCardText(card) {
       if (el.scrollWidth <= el.clientWidth && el.offsetHeight <= box.clientHeight) return; // no word wider than the box, no overflow below
     }
   };
-  fit('--wish-size', card.title, card.title.parentElement, 34, 18);
-  fit('--quote-size', card.quote, card.quote.parentElement, QUOTE_SIZE, 12);
-  card.titleLines = splitLines(card.title);
-  card.quoteLines = splitLines(card.quote);
+  // Fits, splits, then checks the split: a line is set nowrap, so one measured wider than the box (the
+  // font measured differently, a rounding in Safari) would run off the card. Then a size smaller.
+  const fitAndSplit = (prop, el, from, to) => {
+    const text = el.textContent;
+    let size = from;
+    for (;;) {
+      fit(prop, el, el.parentElement, size, to);
+      size = parseFloat(card.face.style.getPropertyValue(prop));
+      const lines = splitLines(el);
+      if (size <= to || lines.every((line) => line.scrollWidth <= el.clientWidth + 0.5)) return lines;
+      el.textContent = text;
+      size -= 1;
+    }
+  };
+  card.titleLines = fitAndSplit('--wish-size', card.title, 34, 18);
+  card.quoteLines = fitAndSplit('--quote-size', card.quote, QUOTE_SIZE, 12);
+}
+
+// Re-fits every card's copy (a language switch, a late font). A card mid-reveal waits until it ends.
+function rerenderCards() {
+  cards.forEach((card) => {
+    if (card.busy) card.langPending = true;
+    else renderCardText(card);
+  });
 }
 
 // Masked lines for the card text. SplitText finds lines from on-screen positions, which the card's
@@ -1958,7 +1978,16 @@ async function boot() {
     document.fonts.load(`${FONT_SIZE}px "Quarz Tall"`, '0123456789'),
     document.fonts.load('18px "PP Neue Montreal"'),
   ]);
-  await Promise.race([fonts, new Promise((r) => setTimeout(r, 2500))]);
+  const fontsLate = await Promise.race([fonts.then(() => false), new Promise((r) => setTimeout(r, 2500, true))]);
+  // On a slow connection (a phone) the page starts before Neue Montreal arrives, and the cards' lines
+  // were fitted in the fallback font: Neue Montreal is wider, and the fixed lines ran off the card's
+  // right edge. Fit them again once it is in.
+  // The invitation's lines too (a fresh split keeps its place in any timeline: see splitLede).
+  if (fontsLate) fonts.then(() => {
+    rerenderCards();
+    splitLede();
+    layoutLanding();
+  });
 
   // The invitation and the motto hold both languages, stacked; only the current one shows
   // (style.css). Both are split and animated, so the toggle works at any point of the intro.
@@ -2061,10 +2090,7 @@ function setLang(next) {
     history.replaceState(null, '', url);
   }
   applyLang();
-  cards.forEach((card) => {
-    if (card.busy) card.langPending = true;
-    else renderCardText(card);
-  });
+  rerenderCards();
   refreshGuide();
 }
 
