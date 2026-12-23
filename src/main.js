@@ -1869,7 +1869,7 @@ const CUT_AT = 1;
 // The act 2 camera's starting zoom (it zooms out from here to finalZoom()).
 const ACT2_ZOOM = 1.8;
 // The pattern's resting scale behind the cards (1 = Figma frame 4); below 1 the field is zoomed out.
-const FINAL_ZOOM = 0.8;
+const FINAL_ZOOM = 1;
 // On a phone the pattern settles closer in (the desktop pattern is fitted to the narrow screen, so at
 // FINAL_ZOOM it would read as a fine texture). The guide zooms out from there by the same ratio as on desktop.
 const MOBILE_FINAL_ZOOM = 1.5;
